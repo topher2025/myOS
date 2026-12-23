@@ -1,0 +1,14 @@
+# Build output
+/bin/
+/obj/
+*.o
+*.d
+
+# Generated disk images
+/image.iso
+/image.hdd
+
+# ISO staging and downloaded Limine sources
+/iso_root/
+/limine-binary/
+/limine-binary.tar.gz
