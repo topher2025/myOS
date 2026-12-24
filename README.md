@@ -36,5 +36,5 @@ that ISO. If omitted, the version defaults to `dev`. The script requires
 C compiler and linker. Then boot the ISO in QEMU:
 
 ```sh
-qemu-system-x86_64 -m 256M -cdrom iso/myos-0.1.0.iso
+qemu-system-x86_64 -m 256M -cdrom iso/image-0.1.0.iso
 ```
