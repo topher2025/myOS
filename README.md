@@ -9,6 +9,7 @@
 - **2026-12-23** — Limine boot support.
 - **2026-12-23** — 32-bit RGB framebuffer gradient.
 - **2026-12-23** — Freestanding memory routines.
+- **2026-12-24** — 5×7 bitmap font and framebuffer text rendering.
 
 ## Repository layout
 
