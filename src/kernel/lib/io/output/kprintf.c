@@ -57,9 +57,21 @@ static void console_putc(char character) {
     if (console_fb == NULL)
         return;
 
-    if (character == '\n') {
+    if (character == '\n' || character == '\v') {
         console_x = 0;
         console_y += 8;
+    } else if (character == '\f') {
+        fb_fill_rect(console_fb, 0, 0, console_fb->width,
+                     console_fb->height, console_background);
+        console_x = 0;
+        console_y = 0;
+        return;
+    } else if (character == '\b') {
+        if (console_x >= 6)
+            console_x -= 6;
+        fb_fill_rect(console_fb, console_x, console_y, 6, 7,
+                     console_background);
+        return;
     } else if (character == '\r') {
         console_x = 0;
         return;
