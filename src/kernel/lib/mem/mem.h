@@ -1,5 +1,5 @@
-#ifndef MYOS_KERNEL_MEM_H
-#define MYOS_KERNEL_MEM_H
+#ifndef MYOS_KERNEL_LIB_MEM_MEM_H
+#define MYOS_KERNEL_LIB_MEM_MEM_H
 
 #include <stddef.h>
 

@@ -2,9 +2,10 @@
 #include <stddef.h>
 #include <stdbool.h>
 #include <kernel/boot/limine.h>
-#include <kernel/mem.h>
+#include <kernel/lib/mem/mem.h>
 #include <kernel/graphics/fb.h>
 #include <kernel/graphics/font.h>
+#include <kernel/mm/pmm.h>
 
 // Halt and catch fire function.
 static void hcf(void) {
@@ -38,6 +39,11 @@ void kmain(void) {
      || framebuffer_request.response->framebuffer_count < 1) {
         hcf();
     }
+
+    if (memmap_request.response == NULL)
+        hcf();
+
+    pmm_init(memmap_request.response);
 
     // Print the pattern to every framebuffer.
     for (uint64_t i = 0; i < framebuffer_request.response->framebuffer_count; i++) {
